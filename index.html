@@ -79,9 +79,9 @@
       <p class="spec-note" id="spec-note" data-enter style="--d: 300">
         <span aria-hidden="true">↳</span> Typed by a simulated speculative decoder (k&nbsp;=&nbsp;3). It accepted <b id="hl-acc">7&nbsp;of&nbsp;12</b> draft words. On an A100 the real one accepted 63% and was still slower (<a href="#spec">Fig. 3</a>). <button class="link-btn" id="hl-replay" type="button">Replay</button>
       </p>
-      <p class="lede" data-enter style="--d: 380">M.S. in Applied Machine Learning at the University of Maryland. This summer I built a bot that watches live training sessions and flags stuck learners, and it was handed to engineering for production rollout. At UMD I benchmark LLM inference, build retrieval agents and audit AI leaderboards.</p>
+      <p class="lede" data-enter style="--d: 380">M.S. in Applied Machine Learning at the University of Maryland. In summer 2026 I built a bot that watches live training sessions and flags stuck learners, and it was handed to engineering for production rollout. At UMD I benchmark LLM inference, build retrieval agents and audit AI leaderboards.</p>
       <div class="cta" data-enter style="--d: 460">
-        <a class="btn btn-primary" href="#work">See the work<span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn-primary" href="#glance">See the work<span class="arrow" aria-hidden="true">↓</span></a>
         <a class="btn" href="assets/Pratham_Bharati_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="arrow" aria-hidden="true">↗</span></a>
         <span class="cta-links">
           <a href="https://github.com/prathambharati" target="_blank" rel="noopener">GitHub</a>
@@ -111,33 +111,68 @@
     </figure>
   </section>
 
-  <!-- Key findings -->
-  <section class="findings wrap" aria-label="Key results">
-    <a class="finding" href="#spec" data-reveal>
-      <span class="f-num"><span data-count="0.54" data-dec="2">0.54</span><small>×</small></span>
-      <span class="f-text">Speculative decoding made Qwen 2.5 7B <em>slower</em> on an A100, not faster. I profiled why.</span>
-      <span class="f-meta">400 runs · A100 80GB</span>
-    </a>
-    <a class="finding" href="#luck" data-reveal>
-      <span class="f-num">0<small> of </small><span data-count="172">172</span></span>
-      <span class="f-text">Neighboring agents on SWE-bench Verified that are really different once you correct for multiple tests.</span>
-      <span class="f-meta">173 agents · 500 tasks</span>
-    </a>
-    <a class="finding" href="#techademy" data-reveal>
-      <span class="f-num"><span data-count="84">84</span><small>%</small></span>
-      <span class="f-text">Fewer false alerts (25 to 4) in a live session monitor after error analysis. Handed to engineering for production rollout.</span>
-      <span class="f-meta">8 live sessions at once</span>
-    </a>
-    <a class="finding" href="#kindfeed" data-reveal>
-      <span class="f-num"><span data-count="0.958" data-dec="3">0.958</span></span>
-      <span class="f-text">ROC AUC on 66,994 held-out texts for a BiLSTM that flags harmful posts and names who they target.</span>
-      <span class="f-meta">beats the baseline on 3 test sets</span>
-    </a>
+  <!-- Work at a glance: one line per project, for a quick skim -->
+  <section class="glance wrap" id="glance" aria-labelledby="glance-title">
+    <header class="gl-head" data-reveal>
+      <h2 id="glance-title">Work at a glance</h2>
+      <p>One result each. Pick a row for the full story.</p>
+    </header>
+    <ul class="gl-list">
+      <li class="gl-row" data-reveal>
+        <a class="gl-name" href="#techademy">Live session monitor<span class="arrow" aria-hidden="true">↓</span></a>
+        <span class="gl-num"><span data-count="84">84</span><small>%</small></span>
+        <span class="gl-text">fewer false alerts (25 to 4). Handed to engineering for production rollout.</span>
+        <span class="gl-tools">Playwright · Claude Haiku</span>
+        <span class="gl-src">Internship</span>
+      </li>
+      <li class="gl-row" data-reveal>
+        <a class="gl-name" href="#luck">SWE-bench: skill or luck?<span class="arrow" aria-hidden="true">↓</span></a>
+        <span class="gl-num">0<small> of </small><span data-count="172">172</span></span>
+        <span class="gl-text">leaderboard neighbors really differ, after multiple-test correction.</span>
+        <span class="gl-tools">Bootstrap · exact McNemar</span>
+        <a class="gl-src" href="https://github.com/gpsaggese/gpsaggese.github.io/blob/master/class_project/msml610/Fall2026/projects/UmdTask716_MSML610_Fall2026_Skill_vs_Luck_in_Agent_Benchmarks/paper/paper.pdf" target="_blank" rel="noopener" aria-label="SWE-bench study: paper">Paper<span class="arrow" aria-hidden="true">↗</span></a>
+      </li>
+      <li class="gl-row" data-reveal>
+        <a class="gl-name" href="#spec">Speculative decoding on an A100<span class="arrow" aria-hidden="true">↓</span></a>
+        <span class="gl-num"><span data-count="0.54" data-dec="2">0.54</span><small>×</small></span>
+        <span class="gl-text">the speed of plain decoding. It got slower, and I profiled why.</span>
+        <span class="gl-tools">PyTorch · Qwen 2.5 7B</span>
+        <a class="gl-src" href="https://github.com/prathambharati/msml605-systems-benchmarking" target="_blank" rel="noopener" aria-label="Speculative decoding: code">Code<span class="arrow" aria-hidden="true">↗</span></a>
+      </li>
+      <li class="gl-row" data-reveal>
+        <a class="gl-name" href="#echoes">Echoes.ai, a museum voice guide<span class="arrow" aria-hidden="true">↓</span></a>
+        <span class="gl-num"><span data-count="62">62</span><small> of </small>64</span>
+        <span class="gl-text">held-out questions right, with a source or an honest “I don't know”.</span>
+        <span class="gl-tools">Whisper · BM25 · gpt-oss-120b</span>
+        <a class="gl-src" href="https://github.com/SurabhiMore/nlp-final-project" target="_blank" rel="noopener" aria-label="Echoes.ai: code">Code<span class="arrow" aria-hidden="true">↗</span></a>
+      </li>
+      <li class="gl-row" data-reveal>
+        <a class="gl-name" href="#kindfeed">Kindfeed, a self-moderating feed<span class="arrow" aria-hidden="true">↓</span></a>
+        <span class="gl-num"><span data-count="0.958" data-dec="3">0.958</span></span>
+        <span class="gl-text">ROC AUC on 66,994 held-out texts for flagging harmful posts.</span>
+        <span class="gl-tools">TensorFlow · Flask</span>
+        <a class="gl-src" href="https://github.com/prathambharati/Cyberbullying-Detection" target="_blank" rel="noopener" aria-label="Kindfeed: code">Code<span class="arrow" aria-hidden="true">↗</span></a>
+      </li>
+      <li class="gl-row" data-reveal>
+        <a class="gl-name" href="#atlas">ATLAS, a fact-checking agent<span class="arrow" aria-hidden="true">↓</span></a>
+        <span class="gl-num">1¢</span>
+        <span class="gl-text">or less per question to plan, search, answer and check every claim.</span>
+        <span class="gl-tools">Hybrid RAG · BART-MNLI</span>
+        <a class="gl-src" href="https://github.com/prathambharati/ATLAS" target="_blank" rel="noopener" aria-label="ATLAS: code">Code<span class="arrow" aria-hidden="true">↗</span></a>
+      </li>
+      <li class="gl-row" data-reveal>
+        <a class="gl-name" href="#authorship">AI-text detector<span class="arrow" aria-hidden="true">↓</span></a>
+        <span class="gl-num"><span data-count="65">65</span><small>%</small></span>
+        <span class="gl-text">of human writers cleared, up from 34%, after retuning the threshold.</span>
+        <span class="gl-tools">TF-IDF · scikit-learn</span>
+        <a class="gl-src" href="https://github.com/prathambharati/Robust-LLM-Authorship-Detection" target="_blank" rel="noopener" aria-label="AI-text detector: code">Code<span class="arrow" aria-hidden="true">↗</span></a>
+      </li>
+    </ul>
   </section>
 
   <!-- Ribbons: real numbers and methods -->
   <div class="ribbons" aria-hidden="true">
-    <div class="ribbon ribbon-a"><div class="ribbon-track" data-speed="-0.55"><span class="ribbon-set">speculative decoding ran at 0.54× speed<i>✦</i>0 of 172 neighbor pairs separable<i>✦</i>84% fewer false alerts<i>✦</i>ROC AUC 0.958<i>✦</i>457 tests<i>✦</i>p &lt; 0.0001<i>✦</i>14,700 tasks to split 1 point<i>✦</i>23% lower prediction error<i>✦</i></span></div></div>
+    <div class="ribbon ribbon-a"><div class="ribbon-track" data-speed="-0.55"><span class="ribbon-set">14,700 tasks to split 1 point<i>✦</i>457 tests on the session monitor<i>✦</i>2 of 30 records clearly beat the last<i>✦</i>400 A100 runs<i>✦</i>23% lower prediction error<i>✦</i>23 of 25 adversarial prompts held<i>✦</i>p &lt; 0.0001<i>✦</i>22 of 35 predictions held<i>✦</i></span></div></div>
     <div class="ribbon ribbon-b"><div class="ribbon-track" data-speed="0.4"><span class="ribbon-set">paired bootstrap<i>/</i>exact McNemar<i>/</i>Holm correction<i>/</i>roofline analysis<i>/</i>BM25 + reciprocal rank fusion<i>/</i>BART-MNLI claim checks<i>/</i>Thompson sampling<i>/</i>MCP tools<i>/</i>pgvector memory<i>/</i>Playwright<i>/</i></span></div></div>
   </div>
 
@@ -213,9 +248,9 @@
 
     <article class="study" id="luck">
       <div class="study-head" data-reveal>
-        <p class="kicker">Study 1 · MSML610 Advanced ML · team of 2 · merged as PR #735</p>
+        <p class="kicker">Study 1 · MSML610 Advanced ML · team of 2 · Fall 2026</p>
         <h3>Is the SWE-bench leaderboard measuring skill or luck?</h3>
-        <p>SWE-bench Verified ranks coding agents by how many of 500 real GitHub issues they resolve. I rebuilt the per-task results for 173 submissions and tested every pair of neighbors with a paired bootstrap and exact McNemar tests, with Holm correction.</p>
+        <p>SWE-bench Verified ranks coding agents by how many of 500 real GitHub issues they resolve. I rebuilt the per-task results for 173 submissions and tested every pair of neighbors with a paired bootstrap and exact McNemar tests, with Holm correction. We committed 35 predictions before the analyses that test them, and 22 held.</p>
       </div>
       <div class="stats3" data-reveal>
         <div><b>0 / <span data-count="172">172</span></b><span>neighboring pairs that differ after correction</span></div>
@@ -241,8 +276,20 @@
         <p class="lb-detail" id="lb-detail" aria-live="polite">Hover or tap a row for its score and interval.</p>
         <figcaption><span class="fig-label">Fig. 2</span> Top 25 of 173 SWE-bench Verified submissions (Oct 2026 snapshot): share of the 500 tasks resolved, with 95% bootstrap intervals. A redraw resamples the tasks with replacement, so the agents and their answers stay the same and only the luck of the draw changes. A run of 10,000 redraws usually crowns 15 to 17 different agents (a tie counts for each), and the two agents tied at #1 each keep the top spot only about 37% of the time.</figcaption>
       </figure>
+
+      <div class="two-col" data-reveal>
+        <div>
+          <h4>30 records, 2 clear wins</h4>
+          <p>From October 2023 to December 2025, 30 records took the top score from 4.4% to 79.2%. Only 2 of them clearly beat the record before. The progress is real, but one new record on 500 tasks is weak evidence of it.</p>
+        </div>
+        <div>
+          <h4>Same model, new run, new answer</h4>
+          <p>SWE-bench has one result per agent and task, so we ran 6 open coding models several times on shorter problems. At temperature 0.8, the run alone accounts for 28% to 53% of the variance in a result.</p>
+        </div>
+      </div>
       <p class="links" data-reveal>
-        <a href="https://github.com/gpsaggese/gpsaggese.github.io/pull/735" target="_blank" rel="noopener">Pull request #735<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/gpsaggese/gpsaggese.github.io/blob/master/class_project/msml610/Fall2026/projects/UmdTask716_MSML610_Fall2026_Skill_vs_Luck_in_Agent_Benchmarks/paper/paper.pdf" target="_blank" rel="noopener">Paper (PDF)<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/gpsaggese/gpsaggese.github.io/blob/master/class_project/msml610/Fall2026/projects/UmdTask716_MSML610_Fall2026_Skill_vs_Luck_in_Agent_Benchmarks/skill_vs_luck.blog.md" target="_blank" rel="noopener">Blog post<span class="arrow" aria-hidden="true">↗</span></a>
         <a href="https://github.com/gpsaggese/gpsaggese.github.io/tree/master/class_project/msml610/Fall2026/projects/UmdTask716_MSML610_Fall2026_Skill_vs_Luck_in_Agent_Benchmarks" target="_blank" rel="noopener">Code and data<span class="arrow" aria-hidden="true">↗</span></a>
       </p>
     </article>
@@ -305,6 +352,32 @@
     </header>
 
     <div class="cards">
+      <article class="card card-wide card-echoes" id="echoes" data-reveal>
+        <figure class="clip">
+          <div class="clip-frame">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>echoes.ai</span></div>
+            <div class="clip-view">
+              <img src="assets/img/echoes.webp" width="960" height="720" loading="lazy" alt="The Echoes.ai page: Van Gogh's 1887 self-portrait in a gold frame, in front of his wheat field, saying &quot;Ask me about my paintings, my life&quot;, next to a talk button">
+              <video src="assets/video/echoes.mp4" width="960" height="720" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+          <figcaption>The page I built, recorded without sound. Paintings: Art Institute of Chicago and The Met. T.&nbsp;rex model: Quaternius. All CC0.</figcaption>
+        </figure>
+        <div class="card-body">
+          <p class="kicker">Voice AI · RAG · team of 5 (MSML641)</p>
+          <h3>Echoes.ai: museum exhibits that talk back</h3>
+          <p>Scan the code next to an exhibit, ask out loud on your phone, and Van Gogh or a T.&nbsp;rex answers from its own sources. It shows where each fact came from, and says so when it doesn't know.</p>
+          <p>My part: the answer engine, the classifier that stops off-topic questions before they reach the model, and the animated page in the clip.</p>
+          <dl class="metrics">
+            <div><dt>Our questions</dt><dd>62 / 64</dd></div>
+            <div><dt>Tester questions</dt><dd>17 / 30</dd></div>
+            <div><dt>Attack prompts</dt><dd>23 / 25</dd></div>
+          </dl>
+          <p>The second number taught me the most. Testers from outside the team word things differently, so search missed the right passage for 9 of the 20 questions the sources could answer. Our own test set had hidden that.</p>
+          <a class="card-link" href="https://github.com/SurabhiMore/nlp-final-project" target="_blank" rel="noopener">Code<span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
       <article class="card card-wide" id="kindfeed" data-reveal>
         <div class="shot">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>kindfeed</span></div>
@@ -369,6 +442,7 @@
         <p class="kicker">Agentic AI · coursework (MSAI 633)</p>
         <h3>Glidepath: a finance coach that won't make up numbers</h3>
         <p>Built for students on irregular income. It's a LangChain agent with tools served over MCP (web search, runway calculator, currency conversion), Pydantic extraction from bank statements, and long-term memory in PostgreSQL + pgvector with per-user namespaces. A hard rule stops it from inventing numbers that aren't in its data.</p>
+        <p>An LLM judge scored it on 12 test requests. One fix (ask instead of guess) moved the average from 2.58 to 3.42 out of 5. With 12 tests that's a hint, not proof.</p>
         <p class="muted small">Course project. The code isn't public.</p>
       </article>
     </div>
@@ -384,9 +458,9 @@
     <div class="toolkit" data-reveal>
       <div class="tk-group">
         <h3>Languages</h3>
-        <button class="chip" data-uses="techademy gwl luck spec atlas kindfeed authorship glidepath">Python</button>
+        <button class="chip" data-uses="techademy gwl luck spec atlas kindfeed authorship glidepath echoes">Python</button>
         <button class="chip" data-uses="glidepath">SQL</button>
-        <button class="chip" data-uses="kindfeed">JavaScript</button>
+        <button class="chip" data-uses="kindfeed echoes">JavaScript</button>
         <button class="chip" data-uses="">C</button>
         <button class="chip" data-uses="">C++</button>
       </div>
@@ -396,14 +470,14 @@
         <button class="chip" data-uses="kindfeed">TensorFlow</button>
         <button class="chip" data-uses="spec atlas">Hugging Face Transformers</button>
         <button class="chip" data-uses="authorship kindfeed">scikit-learn</button>
-        <button class="chip" data-uses="kindfeed authorship">NLP</button>
+        <button class="chip" data-uses="kindfeed authorship echoes">NLP</button>
       </div>
       <div class="tk-group">
         <h3>LLMs and agents</h3>
         <button class="chip" data-uses="atlas glidepath">Agents and tool calling</button>
-        <button class="chip" data-uses="atlas">RAG</button>
-        <button class="chip" data-uses="luck atlas techademy">LLM evaluation</button>
-        <button class="chip" data-uses="techademy glidepath">Structured outputs</button>
+        <button class="chip" data-uses="atlas echoes">RAG</button>
+        <button class="chip" data-uses="luck atlas techademy echoes">LLM evaluation</button>
+        <button class="chip" data-uses="techademy glidepath echoes">Structured outputs</button>
         <button class="chip" data-uses="atlas glidepath">Embeddings and vector search</button>
         <button class="chip" data-uses="glidepath">LangChain</button>
         <button class="chip" data-uses="glidepath">MCP</button>
@@ -412,24 +486,24 @@
       </div>
       <div class="tk-group">
         <h3>Statistics and experiments</h3>
-        <button class="chip" data-uses="luck">Bootstrap and paired tests</button>
-        <button class="chip" data-uses="luck spec">Hypothesis testing</button>
+        <button class="chip" data-uses="luck echoes">Bootstrap and paired tests</button>
+        <button class="chip" data-uses="luck spec echoes">Hypothesis testing</button>
         <button class="chip" data-uses="spec luck">Experiment design</button>
         <button class="chip" data-uses="spec">Bandits and Bayesian optimization</button>
         <button class="chip" data-uses="authorship techademy">Error analysis and thresholds</button>
       </div>
       <div class="tk-group">
         <h3>Engineering</h3>
-        <button class="chip" data-uses="gwl atlas">FastAPI</button>
+        <button class="chip" data-uses="gwl atlas echoes">FastAPI</button>
         <button class="chip" data-uses="kindfeed">Flask</button>
         <button class="chip" data-uses="gwl">Streamlit</button>
         <button class="chip" data-uses="atlas spec luck">Docker</button>
         <button class="chip" data-uses="atlas kindfeed gwl">CI/CD (GitHub Actions)</button>
-        <button class="chip" data-uses="kindfeed luck">pytest</button>
+        <button class="chip" data-uses="kindfeed luck echoes">pytest</button>
         <button class="chip" data-uses="techademy kindfeed">Playwright</button>
         <button class="chip" data-uses="glidepath">PostgreSQL + pgvector</button>
         <button class="chip" data-uses="spec">PyTorch Profiler</button>
-        <button class="chip" data-uses="luck spec atlas kindfeed authorship">Git</button>
+        <button class="chip" data-uses="luck spec atlas kindfeed authorship echoes">Git</button>
       </div>
       <p class="tk-out" id="tk-out" aria-live="polite"><span class="muted">Used in:</span> <span id="tk-list">pick a skill</span></p>
     </div>
@@ -484,8 +558,8 @@
 <div class="bigname" aria-hidden="true"><span class="bigname-text" id="bigname">Pratham Bharati</span></div>
 
 <footer class="footer wrap">
-  <p>© 2026 Pratham Bharati</p>
-  <p class="muted">Updated November 2026</p>
+  <p>© Pratham Bharati</p>
+  <p class="muted" id="updated">Updated December 2026</p>
   <p class="perf" id="perf" hidden></p>
   <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
 </footer>

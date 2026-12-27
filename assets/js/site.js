@@ -770,6 +770,32 @@
     motion.watch(apply);
   }
 
+  /* ---------- Echoes.ai: the clip plays only while it is on screen, and stops with the rest of the motion ---------- */
+  function initClip() {
+    const video = $(".clip video");
+    if (!video) return;
+    // With reduced motion, or if the browser blocks autoplay, the visitor gets a play button instead
+    const manual = () => {
+      video.poster = $(".clip img").currentSrc || $(".clip img").src;
+      video.controls = true;
+      video.removeAttribute("aria-hidden");
+      video.removeAttribute("tabindex");
+      video.setAttribute("aria-label", "Clip of the Echoes.ai page, no sound");
+      video.classList.add("on");
+    };
+    if (reduceMotion || !hasIO) { manual(); return; }
+    let seen = false;
+    const apply = () => {
+      if (video.controls) return;
+      if (!seen || !motion.on) { video.pause(); return; }
+      const started = video.play();
+      if (started) started.catch((err) => { if (err.name === "NotAllowedError") manual(); });
+    };
+    video.addEventListener("playing", () => video.classList.add("on"));
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; apply(); }, { threshold: 0.3 }).observe(video);
+    motion.watch(apply);
+  }
+
   /* ---------- ATLAS: the pipeline runs once in view, and again on hover ---------- */
   function initPipeline() {
     const list = $("#pipeline");
@@ -1089,6 +1115,13 @@
     else window.addEventListener("load", () => setTimeout(report, 0), { once: true });
   }
 
+  /* Footer: the month this page was last published, so the date can't go stale */
+  function initUpdated() {
+    const el = $("#updated");
+    const when = new Date(document.lastModified);
+    if (el && !isNaN(when)) el.textContent = `Updated ${when.toLocaleString("en-US", { month: "long", year: "numeric" })}`;
+  }
+
   /* ---------- Toolkit: each skill points to where it was used ---------- */
   function initToolkit() {
     const NAMES = {
@@ -1097,6 +1130,7 @@
       luck: ["luck", "SWE-bench study"],
       spec: ["spec", "Speculative decoding study"],
       atlas: ["atlas", "ATLAS"],
+      echoes: ["echoes", "Echoes.ai"],
       kindfeed: ["kindfeed", "Kindfeed"],
       authorship: ["authorship", "Authorship detection"],
       glidepath: ["glidepath", "Glidepath"],
@@ -1160,9 +1194,11 @@
   initCount();
   initMagnetic();
   initFlow();
+  initClip();
   initPipeline();
   initReadAlong();
   initPerf();
+  initUpdated();
   fontsReady.then(() => { initRibbons(); initBigName(); });
 
   console.log("%cHi, curious engineer.", "font: 600 14px system-ui; color: #ff6a2b");
